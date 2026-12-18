@@ -14,7 +14,7 @@ for(const spec of fields[id]){
  const wrap=elem('div',undefined,'field'),label=elem('label',spec.label)
  const input=elem(spec.type==='number'||spec.max&&spec.max<500?'input':'textarea')
  input.id='input-'+spec.key;label.htmlFor=input.id
- if(spec.type==='number'){input.type='number';input.min='0';input.step='any'}
+ if(spec.type==='number'){input.type='number';input.min=spec.min??0;input.max=spec.max??'';input.step=spec.step??'any'}
  else{input.maxLength=spec.max||90000;if(input.tagName==='TEXTAREA')input.rows=spec.type==='rows'?6:4}
  wrap.append(label,input);by('fields').append(wrap);controls.set(spec.key,input)
 }
@@ -29,7 +29,17 @@ function resultCard(report){
  Object.entries(report.metrics).forEach(([k,v])=>metrics.append(elem('span',k+' · '+v)));output.append(metrics)
  for(const f of report.findings){
   const row=elem('div',undefined,'row');row.append(elem('strong',f.title),elem('small',f.status))
-  const n=elem('div',undefined,'finding');n.append(row,elem('p',f.detail));output.append(n)
+  const n=elem('div',undefined,'finding');n.append(row,elem('p',f.detail))
+  if(f.evidence?.length){
+   const details=elem('details');details.append(elem('summary','Compare matching contexts'))
+   for(const hit of f.evidence){
+    const pair=elem('div',undefined,'finding')
+    pair.append(elem('strong',hit.phrase),elem('p','Draft, word '+hit.draft.word+': '+hit.draft.excerpt),elem('p','Source, word '+hit.source.word+': '+hit.source.excerpt))
+    details.append(pair)
+   }
+   n.append(details)
+  }
+  output.append(n)
  }
  if(report.revision!==undefined)output.append(elem('h3','Suggested revision'),elem('p',report.revision,'explanation'))
  if(report.related?.length)output.append(elem('h3','Related supplied sources'),elem('p',report.related.map(x=>x.title+' ('+x.hits+' terms)').join(' · ')))

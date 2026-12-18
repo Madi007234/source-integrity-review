@@ -13,3 +13,24 @@ test('source comparisons return numeric overlap, include query matches, and reje
 test('short drafts do not create false four-word overlaps',()=>{
  assert.equal(run('sources',{draft:'just three words',sources:[{title:'A',text:'just three words'}]}).metrics.Matches,0)
 })
+test('matching length changes results, supports Unicode, and preserves excerpt punctuation',()=>{
+ const input={draft:'Before: Сөз алма өрік! After.',sources:[{title:'Sample',text:'Intro: сөз алма өрік. End.'}]}
+ const short=run('sources',{...input,matchLength:3}),long=run('sources',{...input,matchLength:4})
+ const hit=short.findings[0].evidence[0]
+ assert.equal(short.metrics.Matches,1)
+ assert.equal(long.metrics.Matches,0)
+ assert.equal(hit.phrase,'сөз алма өрік')
+ assert.equal(hit.draft.word,2)
+ assert.equal(hit.source.word,2)
+ assert.match(hit.draft.excerpt,/Сөз алма өрік!/)
+})
+test('matching length rejects non-integers and oversized windows',()=>{
+ for(const matchLength of [2,13,3.5,'4'])assert.throws(()=>run('sources',{...examples.sources,matchLength}),/whole number/)
+})
+test('score and evidence remain bounded for highly repeated input',()=>{
+ const sentence='one two three four five six seven eight nine ten eleven twelve'
+ const r=run('sources',{draft:sentence,sources:[{title:'Sample',text:sentence}],matchLength:3})
+ assert.equal(r.findings[0].score,100)
+ assert.equal(r.findings[0].evidence.length,3)
+ assert.equal(r.findings[0].evidence[0].draft.word,1)
+})

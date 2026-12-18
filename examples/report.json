@@ -2,20 +2,57 @@
   "headline": "Source overlap",
   "metrics": {
     "Sources": 2,
-    "Matches": 1
+    "Matches": 1,
+    "Words per match": 4
   },
   "findings": [
     {
       "title": "Reference A (sample)",
-      "detail": "7 shared four-word phrases (43.75% of unique draft phrases). Examples: revocability matters when biometric | matters when biometric templates | when biometric templates leak",
+      "detail": "7 shared 4-word phrases (43.75% of unique draft phrases).",
       "status": "review",
-      "score": 43.75
+      "score": 43.75,
+      "evidence": [
+        {
+          "phrase": "revocability matters when biometric",
+          "draft": {
+            "word": 1,
+            "excerpt": "Revocability matters when biometric templates leak. A new…"
+          },
+          "source": {
+            "word": 11,
+            "excerpt": "…issued after an incident. Revocability matters when biometric templates leak…"
+          }
+        },
+        {
+          "phrase": "matters when biometric templates",
+          "draft": {
+            "word": 2,
+            "excerpt": "Revocability matters when biometric templates leak. A new protected…"
+          },
+          "source": {
+            "word": 12,
+            "excerpt": "…after an incident. Revocability matters when biometric templates leak…"
+          }
+        },
+        {
+          "phrase": "when biometric templates leak",
+          "draft": {
+            "word": 3,
+            "excerpt": "Revocability matters when biometric templates leak. A new protected template…"
+          },
+          "source": {
+            "word": 13,
+            "excerpt": "…an incident. Revocability matters when biometric templates leak…"
+          }
+        }
+      ]
     },
     {
       "title": "Reference B (sample)",
-      "detail": "0 shared four-word phrases (0% of unique draft phrases).",
+      "detail": "0 shared 4-word phrases (0% of unique draft phrases).",
       "status": "no match",
-      "score": 0
+      "score": 0,
+      "evidence": []
     }
   ],
   "note": "Compares supplied sources only. Similarity is not a plagiarism finding or an AI-authorship score. Check quotations and citations manually.",
