@@ -68,6 +68,12 @@ npm test
 npm run test:coverage
 ```
 
+Run just the regression tests to check match length limits, evidence positions, and the local CLI and API.
+
+```bash
+node --test tests/regression.test.js
+```
+
 The tests check the sample output, invalid input, the CLI and the local server. They use simulated provider responses, so they do not need API credentials. GitHub Actions runs them on Windows and Linux with Node.js 22 and 24.
 
 | Path | Purpose |
