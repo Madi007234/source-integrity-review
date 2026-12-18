@@ -1,14 +1,6 @@
-<p align="center"><img src="docs/cover.svg" alt="Source Integrity Review project banner" width="1080"></p>
-
-<p align="center">
- <a href="#quick-start">Quick start</a> · <a href="docs/example-report.md">Example report</a> · <a href="#tests">Tests</a> · <a href="LICENSE">MIT license</a>
-</p>
-
 # Source Integrity Review
 
-**Trace visible wording overlap to a supplied source.** Compare four-word phrases in a draft against texts you provide. Review matching excerpts directly, and use optional Crossref search to look up bibliographic metadata by keyword.
-
-> **At a glance:** Research workflow · Node.js 22+ · zero npm dependencies · local browser UI, JSON API and CLI.
+Paste your draft and the source texts you want to compare. The tool finds shared phrases and shows them in context, so you can check whether a passage needs quotation marks or a citation. It cannot tell you whether the overlap is plagiarism.
 
 ## Quick start
 
@@ -49,9 +41,9 @@ The command prints JSON. Copy `examples/input.json` under a new name and edit th
 | Port 3096 is already in use | Close the earlier process, or set `$env:PORT='3105'` and run `npm.cmd start` in PowerShell and open `http://127.0.0.1:3105`. On macOS/Linux use `PORT=3105 npm start`. |
 | CLI cannot find the input | Run from the directory with `package.json`, or pass the full input path in quotes. |
 
-## What the output looks like
+## Example report
 
-The bundled example distinguishes one overlapping source from an unrelated source. Open the [report walkthrough](docs/example-report.md) or compare the [sample input](examples/input.json) and [raw output](examples/report.json). From the browser, **Export JSON** saves the current result.
+Reference A shares seven phrases with the sample draft at the default four-word setting. Reference B shares none. See the [sample report](docs/example-report.md), [input](examples/input.json) and [JSON output](examples/report.json). Use **Export JSON** to save your own result.
 
 ### Tune the comparison and inspect evidence
 
@@ -61,7 +53,7 @@ The bundled example distinguishes one overlapping source from an unrelated sourc
 
 ## Optional local AI explanation
 
-The base report is deterministic and does not use a model. For a separate explanation, run Ollama locally, set `ATLAS_OLLAMA_MODEL` to a model you already installed, and restart the app. Then select **Explain with local Ollama** after running a report. The explanation is separate from the findings. Verify suggestions before relying on them.
+The report works without an AI model. If Ollama is already running on your computer, set `ATLAS_OLLAMA_MODEL` to the name of an installed model and restart the app. Run a report, then click **Explain with local Ollama**. Check the explanation against the report before using it.
 
 **Crossref.** The separate search box sends only the search terms you type to Crossref. Paste the passages you have permission to compare into the Sources field. Crossref never receives the draft through this workflow.
 
@@ -76,7 +68,7 @@ npm test
 npm run test:coverage
 ```
 
-Tests cover the bundled report, invalid input, the CLI, browser assets, and the local API. Integration tests for optional providers use mocked responses, so no credentials or outbound provider action are required. GitHub Actions runs on Windows and Linux with Node.js 22 and 24.
+The tests check the sample output, invalid input, the CLI and the local server. They use simulated provider responses, so they do not need API credentials. GitHub Actions runs them on Windows and Linux with Node.js 22 and 24.
 
 | Path | Purpose |
 |:--|:--|

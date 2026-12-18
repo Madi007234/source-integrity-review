@@ -17,9 +17,9 @@
 | Reference A (sample) | Review | 7 (43.75%) |
 | Reference B (sample) | No match | 0 (0%) |
 
-### One paired context
+### How to read a match
 
-**Phrase:** “revocability matters when biometric”
+Here is the first phrase the tool found in both texts: “revocability matters when biometric.”
 
 - **Draft, word 1:** “Revocability matters when biometric templates leak. A new…”
 - **Reference A, word 11:** “…issued after an incident. Revocability matters when biometric templates leak…”

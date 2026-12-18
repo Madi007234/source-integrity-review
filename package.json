@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Trace visible wording overlap to a supplied source.",
+  "description": "Compare a draft with supplied source texts, then read the matches in context.",
   "engines": {
     "node": ">=22"
   },
