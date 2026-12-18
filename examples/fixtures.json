@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "query": "biometric revocability",
+    "draft": "Revocability matters when biometric templates leak. A new protected template can be issued without changing the underlying biometric trait.",
+    "sources": [
+      {
+        "title": "Reference A (sample)",
+        "text": "A new protected template can be issued after an incident. Revocability matters when biometric templates leak."
+      },
+      {
+        "title": "Reference B (sample)",
+        "text": "This chapter reviews different datasets for iris recognition research."
+      }
+    ]
+  }
+}

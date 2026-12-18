@@ -1,0 +1,28 @@
+{
+  "headline": "Source overlap",
+  "metrics": {
+    "Sources": 2,
+    "Matches": 1
+  },
+  "findings": [
+    {
+      "title": "Reference A (sample)",
+      "detail": "7 shared four-word phrases (43.75% of unique draft phrases). Examples: revocability matters when biometric | matters when biometric templates | when biometric templates leak",
+      "status": "review",
+      "score": 43.75
+    },
+    {
+      "title": "Reference B (sample)",
+      "detail": "0 shared four-word phrases (0% of unique draft phrases).",
+      "status": "no match",
+      "score": 0
+    }
+  ],
+  "note": "Compares supplied sources only. Similarity is not a plagiarism finding or an AI-authorship score. Check quotations and citations manually.",
+  "related": [
+    {
+      "title": "Reference A (sample)",
+      "hits": 2
+    }
+  ]
+}
